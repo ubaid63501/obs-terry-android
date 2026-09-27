@@ -1,0 +1,12 @@
+46d559aa563dd8c90afd88589daec5889670a93bd721c880dd6a8cba6f796e03  ./app/build.gradle.kts
+98dc27d127aded5bd3d9db4fe36fe87377a2b4f4e6a708f07eb95bfd16e48f4c  ./app/src/main/AndroidManifest.xml
+51370ff3a58be6de492adcf93a040e2b4fc2349efbd03260bab8f4dd4ba2765e  ./app/src/main/java/com/obsterry/calculator/MainActivity.java
+6af560a7fe8d4e0d7b23c74d2965371534aa10a21a5a6243b2c995b423dd883b  ./app/src/main/java/com/obsterry/calculator/MainActivity.java.pre-filechooser
+fc90811120c5ce17ea160071e7700b60aaa5b2e4c7801a072f5e0913d744ae68  ./app/src/main/res/values/strings.xml
+db78c895c85ddd7c6514cdf202cb244b8ad3e2a298034c7d6e29c9afb53ee4c5  ./app/src/main/res/values/styles.xml
+982544e4b6e1da24c189dee20bdf0499079ed6cc3c16f8b8bb0aa5c8c0f33ce4  ./app/src/main/res/xml/network_security_config.xml
+873e695ac6544da11e2c4536a9d22468833bdb982b29754db4515a9f61187ecd  ./build.gradle.kts
+95022eed848a56f7d73272be8610de720df9e5860e9cd5b321a22cc833d1cf7a  ./BUILD-README.txt
+a1e72f8ea6f2d48c582d4fbd4571f7bc200be431ee2337acb26b4dd39134345f  ./.github/workflows/android-build.yml
+4d4c82226865844bdc85391d907a383da4a35d3a3f5348985d5ec3997ab932fe  ./gradle.properties
+d9c4eb4f298f9af14bd6813f8e8cea0c8724d737687ae7931accce1a829127b7  ./settings.gradle.kts
