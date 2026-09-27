@@ -19,18 +19,29 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up Java 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Verify Android SDK
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
+          test -d "$ANDROID_HOME"
+          command -v sdkmanager
+          sdkmanager --version
+
+      - name: Accept Android SDK licenses
+        run: |
+          yes | sdkmanager --licenses >/dev/null || true
 
       - name: Install Android API 36
         run: |
-          yes | sdkmanager --licenses >/dev/null || true
-          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+          sdkmanager \
+            "platform-tools" \
+            "platforms;android-36" \
+            "build-tools;36.0.0"
 
       - name: Set up Gradle 8.13
         uses: gradle/actions/setup-gradle@v4
@@ -45,6 +56,8 @@ jobs:
           java -version
           echo "=== GRADLE ==="
           gradle --version
+          echo "=== ANDROID SDK ==="
+          sdkmanager --version
 
       - name: Build Debug APK
         run: |
@@ -61,7 +74,8 @@ jobs:
       - name: Show generated artifacts
         run: |
           echo "=== APK / AAB ==="
-          find app/build/outputs -type f \( -name '*.apk' -o -name '*.aab' \) -print -exec sha256sum {} \;
+          find app/build/outputs -type f \( -name '*.apk' -o -name '*.aab' \) \
+            -print -exec sha256sum {} \;
 
       - name: Upload APK and AAB
         uses: actions/upload-artifact@v4
