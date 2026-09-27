@@ -1,0 +1,74 @@
+name: OBS Terry Android x86_64 Build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android-build:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: OBS-Terry-Android-x86_64-Build-20260927-125835
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android API 36
+        run: |
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Set up Gradle 8.13
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+
+      - name: Show build environment
+        run: |
+          echo "=== ARCH ==="
+          uname -m
+          echo "=== JAVA ==="
+          java -version
+          echo "=== GRADLE ==="
+          gradle --version
+
+      - name: Build Debug APK
+        run: |
+          gradle --no-daemon clean assembleDebug
+
+      - name: Build Release APK
+        run: |
+          gradle --no-daemon assembleRelease
+
+      - name: Build Release AAB
+        run: |
+          gradle --no-daemon bundleRelease
+
+      - name: Show generated artifacts
+        run: |
+          echo "=== APK / AAB ==="
+          find app/build/outputs -type f \( -name '*.apk' -o -name '*.aab' \) -print -exec sha256sum {} \;
+
+      - name: Upload APK and AAB
+        uses: actions/upload-artifact@v4
+        with:
+          name: OBS-Terry-Android-Artifacts
+          if-no-files-found: error
+          retention-days: 7
+          path: |
+            OBS-Terry-Android-x86_64-Build-20260927-125835/app/build/outputs/**/*.apk
+            OBS-Terry-Android-x86_64-Build-20260927-125835/app/build/outputs/**/*.aab
